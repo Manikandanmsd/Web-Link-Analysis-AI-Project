@@ -66,8 +66,8 @@ async def http_exception_handler(_: Request, exc: HTTPException) -> JSONResponse
 
 
 @app.get("/", include_in_schema=False)
-async def demo_dashboard():
-    """Serve the interactive interview demo UI."""
+async def web_console():
+    """Serve the interactive web console."""
     index_path = STATIC_DIR / "index.html"
     if index_path.exists():
         return FileResponse(index_path)

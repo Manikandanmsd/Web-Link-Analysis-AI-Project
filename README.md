@@ -1,6 +1,6 @@
 # AI Website Link Analysis & Multi-Platform Prospect Discovery API
 
-A unified, production-structured **FastAPI** backend with an interactive **Live Demo Dashboard** (`http://localhost:4000/`) and **Swagger OpenAPI Docs** (`http://localhost:4000/docs`).
+A unified, production-structured **FastAPI** backend with a built-in **Web Console** (`http://localhost:4000/`) and **Swagger OpenAPI Docs** (`http://localhost:4000/docs`).
 
 It implements two complementary AI-powered intelligence pipelines:
 
@@ -15,7 +15,7 @@ It implements two complementary AI-powered intelligence pipelines:
 - **SSRF Security Protection**: Validates URL schemes, blocks `localhost`, private/loopback/link-local IPs (`127.0.0.1`, `10.x`, `192.168.x`, `169.254.x`), resolves DNS before connecting, and re-validates every HTTP redirect hop.
 - **Cross-Platform Entity Resolution**: Consolidates profiles belonging to the same person/organization using shared emails, phone numbers, social handles, and normalized full names while avoiding false merges across different cities.
 - **In-Memory TTL Caching**: Caches website extractions, LLM analyses, NL query intents, and search results to reduce latency and API cost.
-- **Interactive Demo Console**: Built-in UI at `http://localhost:4000/` designed for live walkthroughs.
+- **Interactive Web Console**: Clean built-in UI at `http://localhost:4000/` for exploring analyses, platform telemetry, and raw JSON payloads.
 
 ---
 
@@ -54,7 +54,7 @@ Website Link Analysis/
 │   │   ├── validators.py            # URL, SSRF, email, phone & profile URL validation
 │   │   └── normalizers.py           # Name, handle, location & URL normalization
 │   └── static/
-│       └── index.html               # Interactive Interview Demo UI
+│       └── index.html               # Interactive Web Console UI
 ├── tests/
 │   ├── test_link_analysis.py
 │   └── test_prospect_discovery.py
@@ -94,32 +94,32 @@ uvicorn app.main:app --host 0.0.0.0 --port 4000
 ```
 
 Open in your browser:
-- **Interactive Demo Dashboard**: http://localhost:4000/
+- **Interactive Web Console**: http://localhost:4000/
 - **Swagger API Docs**: http://localhost:4000/docs
 - **Health Check**: http://localhost:4000/health
 
 ---
 
-## Live Interview Demonstration Guide
+## Feature Walkthrough
 
-Follow this 5-minute walkthrough when showcasing the project to interviewers:
+Use the steps below to explore the core capabilities of the platform locally:
 
-1. **Show Project Health & Architecture (`http://localhost:4000/health` & `http://localhost:4000/`)**
-   - Point out the top status bar showing the active LLM provider, active search backends, and clean modular architecture (`app/services`, `app/platforms`, `app/schemas`, `app/utils`).
-2. **Demonstrate Website Link Analysis (`Tab 1` on `http://localhost:4000/`)**
-   - Click **Analyze Website** on `https://example.com` or `https://fastapi.tiangolo.com`.
-   - Show the **5 structured sections** returned from real fetched HTML: Brand Summary, Competitor Comparison, Top 5 Target Search Queries (across Google, Facebook, Instagram, LinkedIn, X), SEO Improvements, Top 5 Services, and Target Audience.
-   - Click **Toggle Raw JSON** to show strict Pydantic-validated JSON output.
-   - **Security Highlight**: Enter `http://127.0.0.1:4000/health` to demonstrate **SSRF Protection** blocking internal network access with a clean `400` JSON error.
-   - **Caching Highlight**: Re-submit the same URL and point out `Cached: Yes` and sub-5ms response time.
-3. **Demonstrate Multi-Platform Prospect Discovery (`Tab 2` on `http://localhost:4000/`)**
-   - Click one of the 5 built-in preset queries (e.g., `"Football lovers in Washington DC in USA"` or `"Startup founders in London UK"`).
-   - Walk through the pipeline shown on screen:
+1. **System Health & Architecture (`http://localhost:4000/health` & `http://localhost:4000/`)**
+   - The top status bar displays the active LLM provider, configured search backends, and system health backed by modular services (`app/services`, `app/platforms`, `app/schemas`, `app/utils`).
+2. **Website Link Analysis (`Tab 1` on `http://localhost:4000/`)**
+   - Analyze any public URL (such as `https://example.com` or `https://fastapi.tiangolo.com`).
+   - Inspect all **5 structured sections** generated from fetched HTML: Brand Summary, Competitor Comparison, Top 5 Target Search Queries (across Google, Facebook, Instagram, LinkedIn, X), SEO Improvements, Top 5 Services, and Target Audience.
+   - Use **Toggle Raw JSON** to inspect the strict Pydantic-validated response schema.
+   - **SSRF Security Check**: Submitting `http://127.0.0.1:4000/health` triggers **SSRF Protection**, blocking internal network access with a clean `400` JSON error.
+   - **Response Caching**: Re-submitting the same URL returns `Cached: Yes` in a few milliseconds.
+3. **Multi-Platform Prospect Discovery (`Tab 2` on `http://localhost:4000/`)**
+   - Try any natural-language query (e.g., `"Football lovers in Washington DC in USA"` or `"Startup founders in London UK"`).
+   - Inspect each stage of the pipeline:
      - **NL Query Understanding**: extracted `interest`, `audience`, `city/state/country`, and `target_type`.
-     - **Platform Telemetry**: independent status for Google, LinkedIn, X, YouTube, Instagram, Facebook, Threads, and WhatsApp (failures/rate limits on one platform never break the others).
+     - **Platform Telemetry**: independent execution status for Google, LinkedIn, X, YouTube, Instagram, Facebook, Threads, and WhatsApp (throttling or failures on one platform are isolated cleanly).
      - **Consolidated Prospect Cards**: unique prospects with merged `social_link` badges and validated public emails/WhatsApp links.
-4. **Show Interactive API Docs (`http://localhost:4000/docs`)**
-   - Demonstrate live request/response schemas and execute a `POST` request directly from Swagger UI.
+4. **Interactive API Docs (`http://localhost:4000/docs`)**
+   - Inspect OpenAPI request/response models and execute `POST` requests directly from Swagger UI.
 5. **Run Automated Tests**
    ```powershell
    .\.venv\Scripts\python.exe -m pytest -v

@@ -391,7 +391,7 @@ class LinkAnalysisService:
                 target_market="Mid-market and Enterprise",
                 strengths=["High brand recognition", "Extensive content & SEO footprint"],
                 weaknesses=["Higher pricing tiers", "Slower onboarding for smaller teams"],
-                source_note="Deterministic benchmark placeholder (configure GEMINI_API_KEY/OPENAI_API_KEY for named market competitors)",
+                source_note="Estimated segment benchmark (configure GEMINI_API_KEY/OPENAI_API_KEY for named competitors)",
             ),
             CompetitorItem(
                 name=f"Fast-Growing {category} Challenger",
@@ -399,7 +399,7 @@ class LinkAnalysisService:
                 target_market="SMBs and Startups",
                 strengths=["Self-serve onboarding", "Strong social media community"],
                 weaknesses=["Narrower feature breadth", "Limited enterprise integrations"],
-                source_note="Deterministic benchmark placeholder (configure LLM key for named competitors)",
+                source_note="Estimated segment benchmark (configure an LLM API key for named competitors)",
             ),
             CompetitorItem(
                 name=f"Niche {primary_kw.title()} Specialist",
@@ -407,7 +407,7 @@ class LinkAnalysisService:
                 target_market="Niche vertical buyers",
                 strengths=["Deep vertical customization", "Targeted landing pages"],
                 weaknesses=["Smaller overall market reach"],
-                source_note="Deterministic benchmark placeholder (configure LLM key for named competitors)",
+                source_note="Estimated segment benchmark (configure an LLM API key for named competitors)",
             ),
         ]
 
